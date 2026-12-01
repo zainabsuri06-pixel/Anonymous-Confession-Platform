@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unsent – Anonymous Confession Platform</title>
+<style>
+:root{--bg:#e9e7f1;--bg2:#dedaf0;--surface:#fff;--ink:#1d1a33;--muted:#5f5b7a;--line:#d0cce4;--accent:#4b3fd0;--accent-ink:#fff;--soft:#e6e3fb;--ok:#1f7a4d;--warn:#9a4a07;--warnbg:#fbeedd;--bad:#b3261e;--badbg:#fbe5e3;
+--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+@media(prefers-color-scheme:dark){:root{--bg:#15132a;--bg2:#1c1938;--surface:#221f40;--ink:#ece9fb;--muted:#a9a6c6;--line:#3a3663;--accent:#8f86ff;--accent-ink:#15132a;--soft:#2d2959;--ok:#6fd6a2;--warn:#f0b36f;--warnbg:#3a2c1c;--bad:#ff8d85;--badbg:#3e2020}}
+*{box-sizing:border-box}html{color-scheme:light dark;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans)}
+h1,h2,h3{font-family:var(--serif);line-height:1.1;margin:0}
+a{color:var(--accent)}:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 1.2rem}
+nav{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:1.2rem;align-items:center;padding-top:.7rem;padding-bottom:.7rem;overflow-x:auto;white-space:nowrap}
+nav b{font:700 1.35rem var(--serif);margin-right:auto}nav a{text-decoration:none;color:var(--muted);font-size:.95rem}nav a:hover{color:var(--ink)}
+.hero{padding:4.5rem 0 3.5rem;background:linear-gradient(var(--bg),var(--bg2))}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:2.5rem;align-items:center}
+.hero h1{font-size:clamp(2.6rem,6.5vw,4.8rem);letter-spacing:-.02em}
+.hero p.lead{font-size:1.2rem;color:var(--muted);max-width:34rem;margin:1.1rem 0 1.6rem}
+.btn{display:inline-block;font:600 1rem var(--sans);padding:.7rem 1.2rem;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);text-decoration:none;cursor:pointer}
+.btn.alt{background:transparent;color:var(--accent);margin-left:.5rem}
+.slip{background:var(--surface);border:1px solid var(--line);border-left:4px dashed var(--accent);border-radius:6px 14px 14px 6px;padding:1.2rem 1.2rem 1.1rem 1.4rem;box-shadow:0 18px 40px -22px rgba(40,30,110,.5);transform:rotate(1.2deg)}
+.slip h3{font-size:1.3rem;margin-bottom:.2rem}.slip small{color:var(--muted)}
+textarea{width:100%;margin:.7rem 0 .5rem;min-height:7.5rem;font:inherit;line-height:1.5rem;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:.5rem .6rem;resize:vertical;background:var(--bg) repeating-linear-gradient(transparent,transparent 1.5rem,var(--line) 1.5rem,var(--line) calc(1.5rem + 1px));background-attachment:local}
+.verdict{border-radius:8px;padding:.6rem .8rem;font-size:.95rem;margin-top:.6rem}
+.verdict.ok{background:var(--soft);color:var(--ok)}.verdict.warn{background:var(--warnbg);color:var(--warn)}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.6rem}.chips button{font:inherit;font-size:.82rem;border:1px solid var(--line);background:transparent;color:var(--muted);padding:.15rem .6rem;border-radius:99px;cursor:pointer}
+section{padding:4rem 0}section.alt{background:var(--bg2)}
+h2{font-size:clamp(1.9rem,4vw,2.7rem);margin-bottom:.6rem;letter-spacing:-.01em}
+.sub{color:var(--muted);max-width:42rem;margin:0 0 2rem}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.8rem;counter-reset:s;list-style:none;padding:0;margin:0}
+.flow li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:1rem;font-size:.95rem;position:relative}
+.flow li::before{content:counter(s);font:700 1.8rem var(--serif);color:var(--accent);display:block;line-height:1}
+.flow b{display:block;margin:.3rem 0 .1rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}
+.card{background:var(--surface);border:1px solid var(--line);border-left:3px dashed var(--line);border-radius:4px 12px 12px 4px;padding:1.1rem 1.2rem}
+.card h3{font-size:1.2rem;margin-bottom:.35rem}.card p{margin:0;color:var(--muted);font-size:.97rem}
+table{width:100%;border-collapse:collapse;background:var(--surface);border-radius:12px;overflow:hidden;font-size:.95rem}
+th,td{text-align:left;padding:.7rem .9rem;border-bottom:1px solid var(--line);vertical-align:top}th{background:var(--soft)}tr:last-child td{border-bottom:0}
+.scroll{overflow-x:auto}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem}
+.stats div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:1rem}.stats b{display:block;font:700 2.4rem var(--serif);color:var(--accent)}.stats span{color:var(--muted);font-size:.9rem}
+.states{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}.states span{padding:.4rem .9rem;border-radius:99px;border:1px solid var(--line);background:var(--surface);font-size:.92rem}
+.states i{color:var(--muted);font-style:normal}.states .live{background:var(--soft);color:var(--ok);border-color:var(--ok)}.states .bad{color:var(--bad);border-color:var(--bad)}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1rem;overflow-x:auto;font:.9rem/1.5 ui-monospace,Menlo,Consolas,monospace;margin:.5rem 0}
+.team{display:flex;gap:1rem;flex-wrap:wrap}.team div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:1rem 1.4rem}.team b{font:700 1.2rem var(--serif);display:block}
+footer{padding:2rem 0 3rem;color:var(--muted);font-size:.9rem;text-align:center}
+@media(max-width:780px){.hero .wrap{grid-template-columns:1fr}.slip{transform:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>Unsent</b><a href="#how">How it works</a><a href="#features">Features</a><a href="#compare">Compare</a><a href="#build">Build</a><a href="#tests">Tests</a><a href="#run">Run it</a></div></nav>
+
+<header class="hero"><div class="wrap">
+  <div>
+    <h1>Say what you haven&rsquo;t said.</h1>
+    <p class="lead">Unsent is an Anonymous Confession Platform: a safe space where students can share thoughts, secrets and worries without a name attached, with moderation that keeps it kind.</p>
+    <a class="btn" href="#how">See how it works</a><a class="btn alt" href="#run">Run the project</a>
+  </div>
+  <form class="slip" id="demo" onsubmit="return false" aria-label="Live auto-filter demo">
+    <h3>Try the auto-check</h3>
+    <small>This is the platform&rsquo;s real content filter. Nothing leaves this page.</small>
+    <textarea id="t" aria-label="Write a sample confession" placeholder="Type a confession&hellip;"></textarea>
+    <div class="chips" aria-label="Examples">
+      <button type="button" data-s="I never told anyone I failed my first exam.">Clean</button>
+      <button type="button" data-s="Text me on 0300 1234567 for the notes.">Phone number</button>
+      <button type="button" data-s="You are such an idiot.">Rude</button>
+      <button type="button" data-s="Sometimes I feel I want to die.">Self-harm</button>
+    </div>
+    <div id="v" class="verdict ok" role="status">Start typing to see what happens to your post.</div>
+  </form>
+</div></header>
+
+<section id="how"><div class="wrap">
+  <h2>From draft to published</h2>
+  <p class="sub">Every confession follows the same path. A machine screens it first and a human makes the final call on anything risky.</p>
+  <ol class="flow">
+    <li><b>Write</b>Pick a university and category. No name, no profile.</li>
+    <li><b>Auto-check</b>Bad words, emails, phone numbers and self-harm language are caught.</li>
+    <li><b>Review</b>Flagged posts wait for a moderator to approve or reject.</li>
+    <li><b>Live</b>Clean posts go straight to the feed for others to like and reply.</li>
+    <li><b>Report</b>Anyone can report a live post into the moderation queue.</li>
+    <li><b>Removed</b>Staff remove it, and can restore it if it was a mistake.</li>
+  </ol>
+  <h3 style="font-size:1.3rem;margin:2rem 0 .7rem">Confession lifecycle</h3>
+  <div class="states"><span>Draft</span><i>&rarr;</i><span>Submitted</span><i>&rarr;</i><span>Under review</span><i>&rarr;</i><span class="live">Published</span><i>&rarr;</i><span>Reported</span><i>&rarr;</i><span class="bad">Removed / archived</span></div>
+</div></section>
+
+<section id="features" class="alt"><div class="wrap">
+  <h2>What it does</h2>
+  <p class="sub">Built from five user stories, US-01 to US-05, on the project&rsquo;s Trello board.</p>
+  <div class="grid">
+    <div class="card"><h3>Anonymous posting</h3><p>Up to 1000 characters. Only a hidden random ID is stored, never shown.</p></div>
+    <div class="card"><h3>Feed, search, filters</h3><p>Keyword search, university and category filters, sort by newest or most liked, find by ID.</p></div>
+    <div class="card"><h3>Likes and kind replies</h3><p>One like per person. Replies go through the same content check.</p></div>
+    <div class="card"><h3>Report and delete</h3><p>Reports join a first-in, first-out queue. Authors delete their own post with a one-time secret code.</p></div>
+    <div class="card"><h3>Moderator tools</h3><p>Review queue, report queue, and a removed list with one-click restore.</p></div>
+    <div class="card"><h3>Admin analytics</h3><p>Totals, posts by category and university, and most-liked confessions. Admin role only.</p></div>
+  </div>
+</div></section>
+
+<section id="compare"><div class="wrap">
+  <h2>Where it fits</h2>
+  <p class="sub">Existing apps focus on private inboxes or username-based communities. Unsent focuses on a shared confession feed with safety built in.</p>
+  <div class="scroll"><table>
+    <tr><th>App</th><th>What it is</th><th>Gap Unsent fills</th></tr>
+    <tr><td>NGL</td><td>Anonymous messages via links</td><td>A shared public confession feed</td></tr>
+    <tr><td>Tellonym</td><td>Anonymous questions and feedback</td><td>Focus on confessions, not Q&amp;A</td></tr>
+    <tr><td>Reddit</td><td>Username-based communities</td><td>Simpler, truly anonymous interface</td></tr>
+    <tr><td>Sarahah</td><td>Feedback and private messages</td><td>Community-wide sharing</td></tr>
+    <tr><td>Whisper</td><td>Historic anonymous sharing</td><td>Privacy and safety first</td></tr>
+  </table></div>
+</div></section>
+
+<section id="build" class="alt"><div class="wrap">
+  <h2>How it was built</h2>
+  <p class="sub">Agile planning, UML models, then code: a web prototype plus a Java console program for the data structures.</p>
+  <div class="grid">
+    <div class="card"><h3>Web prototype</h3><p>HTML, CSS and JavaScript with no frameworks. Logic lives in a testable <code>core.js</code>; data is kept in browser storage.</p></div>
+    <div class="card"><h3>Java console program</h3><p>ArrayList for posts, Queue for reports, Stack for delete and restore, linear and binary search, bubble sort.</p></div>
+    <div class="card"><h3>Design models</h3><p>Use case, activity, state chart, state model and class diagrams, all in the report.</p></div>
+    <div class="card"><h3>Privacy and security</h3><p>Plain-text rendering against XSS, hashed delete codes, role-based staff login. Anonymous is never promised as untraceable.</p></div>
+  </div>
+  <h3 style="font-size:1.3rem;margin:2rem 0 .7rem">Next steps</h3>
+  <p class="sub" style="margin:0">Spring Boot or Node.js backend with MySQL, server-side staff login, a larger multilingual word list, and a Manage Users screen.</p>
+</div></section>
+
+<section id="tests"><div class="wrap">
+  <h2>Tested</h2>
+  <p class="sub">The core logic has automated tests, and the interface was checked by script in a headless browser.</p>
+  <div class="stats">
+    <div><b>25/25</b><span>unit tests passing</span></div>
+    <div><b>13</b><span>interface checks passed</span></div>
+    <div><b>6</b><span>user roles and queues covered</span></div>
+    <div><b>5</b><span>UML diagrams</span></div>
+  </div>
+</div></section>
+
+<section id="run" class="alt"><div class="wrap">
+  <h2>Run it yourself</h2>
+  <p class="sub">Unzip the project, then:</p>
+  <pre>Web app    open web/index.html in any browser
+Staff      click &ldquo;Staff&rdquo;  (admin / admin123  or  moderator / mod123)
+Tests      cd web &amp;&amp; node tests.js
+Java       cd java &amp;&amp; java ConfessionDSA.java</pre>
+  <h3 style="font-size:1.3rem;margin:2rem 0 .7rem">Team</h3>
+  <div class="team"><div><b>Duha Azeem</b>F25CSC018</div><div><b>Zainab Khan</b>F25CSCS022</div></div>
+</div></section>
+
+<footer><div class="wrap">Anonymous Confession Platform &middot; Software Engineering project. Anonymous does not mean untraceable; never post personal details.</div></footer>
+
+<script>
+(function(){
+  var BANNED=["fuck","shit","bitch","bastard","slut","idiot","stupid","loser","kys","kill yourself","retard"],
+      WELL=["suicide","kill myself","end my life","self harm","self-harm","want to die"],
+      EMAIL=/[\w.+-]+@[\w-]+\.[\w.-]+/,PHONE=/(\+?\d[\d\s-]{8,}\d)/;
+  function has(t,list){return list.some(function(w){return new RegExp("(^|[^a-z])"+w.replace("-","\\-")+"([^a-z]|$)","i").test(t)})}
+  var t=document.getElementById("t"),v=document.getElementById("v");
+  function check(){
+    var s=t.value.trim();
+    if(!s){v.className="verdict ok";v.textContent="Start typing to see what happens to your post.";return}
+    var r=[];
+    if(has(s,BANNED))r.push("prohibited language");
+    var well=has(s,WELL);if(well)r.push("possible self-harm language");
+    if(EMAIL.test(s))r.push("an email address");
+    if(PHONE.test(s))r.push("a phone number");
+    if(!r.length){v.className="verdict ok";v.textContent="Passes the check. This confession would go live right away.";return}
+    v.className="verdict warn";
+    v.textContent="Held for a moderator: it contains "+r.join(", ")+"."+(well?" The author would also see a message encouraging them to reach out to someone they trust.":"");
+  }
+  t.addEventListener("input",check);
+  document.querySelectorAll(".chips button").forEach(function(b){b.addEventListener("click",function(){t.value=b.dataset.s;check();t.focus()})});
+})();
+</script>
+</body>
+</html>
